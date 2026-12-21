@@ -1,0 +1,63 @@
+{
+  "rules": {
+    "pairing": {
+      "$room": {
+        ".read": "auth != null && (auth.uid === $room || data.child('phone').val() === auth.uid)",
+        ".write": "auth != null && (auth.uid === $room || (data.child('phone').val() === auth.uid && !newData.exists()) || (data.child('ticket').isString() && data.child('until').val() > now && !data.child('phone').exists() && newData.child('proof').val() === data.child('ticket').val() && newData.child('phone').val() === auth.uid && !newData.child('ticket').exists() && !newData.child('until').exists()))",
+        ".validate": "(newData.hasChildren(['ticket','until']) && !newData.hasChild('phone') && !newData.hasChild('proof')) || (newData.hasChildren(['phone','proof']) && !newData.hasChild('ticket') && !newData.hasChild('until'))",
+        "ticket": {
+          ".validate": "newData.isString() && newData.val().matches(/^[0-9a-f]{32}$/)"
+        },
+        "until": {
+          ".validate": "newData.isNumber() && newData.val() <= now + 300000"
+        },
+        "phone": {
+          ".validate": "newData.isString()"
+        },
+        "proof": {
+          ".validate": "newData.isString() && newData.val().matches(/^[0-9a-f]{32}$/)"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "rooms": {
+      "$room": {
+        ".read": "auth != null && (auth.uid === $room || root.child('pairing').child($room).child('phone').val() === auth.uid)",
+        ".write": "auth != null && (auth.uid === $room || root.child('pairing').child($room).child('phone').val() === auth.uid)",
+        "guests": {
+          "$invite": {
+            "$uid": {
+              ".write": "auth != null && auth.uid === $uid && $invite === root.child('rooms').child($room).child('settings/invite').val() && root.child('rooms').child($room).child('settings/open').val() === true && newData.exists() && (!data.exists() || data.child('at').val() + 30000 < now)",
+              ".validate": "newData.hasChildren(['name','message','at','photo']) && newData.child('at').val() === now",
+              "name": {
+                ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 32 && !newData.val().contains('<')"
+              },
+              "message": {
+                ".validate": "newData.isString() && newData.val().length <= 120 && !newData.val().contains('<')"
+              },
+              "at": {
+                ".validate": "newData.isNumber() && newData.val() === now"
+              },
+              "photo": {
+                ".validate": "newData.isString() && newData.val().length < 155000 && newData.val().length > 400 && newData.val().beginsWith('data:image/jpeg;base64,/9j/') && newData.val().matches(/^data:image\\/jpeg;base64,[a-zA-Z0-9+\\/=]+$/)"
+              },
+              "$other": {
+                ".validate": false
+              }
+            }
+          }
+        },
+        "shares": {
+          "$id": {
+            ".read": "data.child('expires').val() > now && data.child('expires').isNumber()"
+          }
+        },
+        "command": {
+          ".validate": "newData.child('at').val() === now && newData.child('sender').val() === root.child('rooms').child($room).child('leases/remote/id').val() && root.child('rooms').child($room).child('leases/remote/until').val() > now"
+        }
+      }
+    }
+  }
+}

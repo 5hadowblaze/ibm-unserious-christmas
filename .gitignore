@@ -1,0 +1,42 @@
+node_modules/
+dist/
+output/
+.firebase/
+.env*
+*.log
+*.png
+checks.json
+Private access.txt
+
+# Local media, test output, and editor files
+.DS_Store
+*.mp4
+*.mov
+*.webm
+*.mp3
+*.wav
+*.jpg
+*.jpeg
+*.zip
+playwright-report/
+test-results/
+*.pem
+*.key
+*serviceAccount*.json
+*firebase-adminsdk*.json
+
+# Local capture, retired access scripts, and handoff checks
+/*-preview.mjs
+/film.mjs
+/current-film.mjs
+/ring.mjs
+/strips.mjs
+/check-state.mjs
+/cross.mjs
+/screens.mjs
+/validate.mjs
+
+# Project-specific deployment settings
+/src/firebase.json
+/.firebaserc
+/.runtimeconfig.json

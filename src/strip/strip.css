@@ -1,0 +1,88 @@
+:where(.xmas-strip) {display:block; width:100%; height:auto; aspect-ratio:1/3}
+.se-editor {
+  --se-paper:#fff9ed;
+  --se-ink:#183d2c;
+  --se-red:#952b3c;
+  --se-rule:#553d2326;
+  --se-accent:#e8d9be;
+  font:14px/1.35 'IBM Plex Mono',monospace;
+  position:relative;
+  color:var(--se-ink);
+  width:100%; min-width:0; max-width:980px;
+  margin-inline:auto; container-type:inline-size; text-align:left;
+  color-scheme:light;
+}
+.se-editor *, .se-editor *::before, .se-editor *::after {box-sizing:border-box}
+.se-editor .se-grid {display:grid;grid-template-columns:minmax(0,1fr); row-gap:10px;align-items:start}
+.se-editor button {appearance:none;border:0; margin:0;display:inline-flex; gap:5px; align-items:center; justify-content:center;min-width:0;min-height:38px; border-radius:5px; font:inherit;font-size:13px; text-transform:none; line-height:1.25;letter-spacing:0;background:none; color:inherit; cursor:pointer; padding:4px;box-shadow:none; touch-action:manipulation}
+.se-editor button:disabled {opacity:.34;cursor:default}
+.se-editor button:focus-visible,.se-editor input:focus-visible {outline:2px solid #c7873a;outline-offset:2px}
+.se-editor button:active:not(:disabled) {background-color:#173d2b18}
+.se-editor button svg {width:17px; height:17px; stroke-width:1.65}
+.se-editor .se-viewport {display:flex; align-items:center;justify-content:center;position:relative;padding:12px 0}
+.se-editor .se-preview {position:relative; width:clamp(100px,12svh,200px); aspect-ratio:1/3; box-shadow:0 14px 20px -9px #51240d47,0 1px 3px #51240d24;user-select:none;-webkit-user-select:none}
+.se-editor.se-magnify .se-preview {width:min(22svh,66cqw)}
+.se-editor .se-object {position:absolute;touch-action:none; cursor:move}
+.se-editor .se-object button {position:absolute; display:block; inset:0; width:100%;height:100%;min-width:14px; min-height:14px; background:none; padding:0; touch-action:none; cursor:move}
+.se-editor .se-active{outline:1.5px solid white;box-shadow:0 0 0 2.5px var(--se-ink);z-index:1}
+.se-editor .se-active button.se-grip {inset:auto -26px -26px auto; width:30px; height:30px; cursor:nwse-resize}
+.se-editor .se-grip::before {content:'';margin:auto;display:block;width:15px;height:15px;background:var(--se-red);border:2px solid white;border-radius:50%;box-shadow:0 0 0 1px var(--se-ink)}
+.se-editor .se-history {position:absolute;top:12px;right:1px;display:grid; gap:4px}
+.se-editor .se-history button, .se-editor .se-row button {width:37px; color:var(--se-ink); background:var(--se-paper); border:1px solid var(--se-rule)}
+.se-editor .se-sheet {background:var(--se-paper); border:1px solid var(--se-rule); border-radius:10px; box-shadow:0 4px 12px #55291208; color:var(--se-ink); padding:9px 12px 6px; min-width:0}
+.se-editor .se-tabs {display:flex;align-items:center;gap:3px;padding-bottom:8px;border-bottom:1px solid var(--se-rule);position:relative;inset:auto; background:none; height:auto; width:auto}
+.se-editor .se-tabs button {flex:1;min-height:37px; border-radius:32px}
+.se-editor .se-tabs [aria-pressed=true],.se-editor .se-cluster [aria-pressed=true],.se-editor .se-layers [aria-pressed=true] {background:var(--se-ink);color:var(--se-paper)}
+.se-editor .se-body {padding:12px 1px 4px;min-width:0}
+.se-editor .se-body p {font:12px/1.5 'IBM Plex Mono',monospace;margin:10px 0 0}
+.se-editor .se-film,.se-editor .se-layers {display:flex;align-items:stretch;gap:6px;overflow-x:auto; overscroll-behavior-inline:contain;scrollbar-width:thin;scrollbar-color:#183d2c44 transparent;padding:3px 0 9px;scroll-snap-type:x proximity}
+.se-editor .se-film button, .se-editor .se-papers button {flex:0 0 78px;display:flex;flex-direction:column;justify-content:flex-start;border:1px solid transparent;font-size:11px;gap:6px;scroll-snap-align:start;font-family:'IBM Plex Mono',monospace;overflow-wrap:anywhere}
+.se-editor .se-film button[aria-pressed=true],.se-editor .se-papers button[aria-pressed=true] {border-color:var(--se-red); color:var(--se-red); background:#f6ebdf}
+.se-editor .se-film canvas {width:100%;border-radius:2px}
+.se-editor .se-papers {display:grid; grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.se-editor .se-papers canvas {width:min(90%,56px); box-shadow:0 1px 2px #48281836}
+.se-editor .se-tune,.se-editor .se-field {display:grid;grid-template-columns:6.5em 1fr 2.3em;align-items:center;font:12px/1.3 'IBM Plex Mono',monospace; min-height:43px; gap:7px; margin:0;padding:0;text-transform:none;letter-spacing:0}
+.se-editor .se-tune output {text-align:right}
+.se-editor .se-tune input {appearance:auto; width:100%;max-width:100%; accent-color:var(--se-ink); min-width:0;cursor:ew-resize;height:32px; background:transparent;border:none;margin:0;padding:0}
+.se-editor .se-field {grid-template-columns:5.5em minmax(0,1fr); margin:8px 0}
+.se-editor .se-field input {font:16px 'IBM Plex Mono',monospace;padding:8px;min-width:0;background:#fffefa;color:var(--se-ink);border:1px solid #553d2345; border-radius:4px}
+.se-editor .se-cluster,.se-editor .se-inks,.se-editor .se-row {display:flex; gap:4px;align-items:center;justify-content:space-between;margin-bottom:9px}
+.se-editor .se-cluster button,.se-editor .se-layers button {flex:1;border:1px solid #553d2340; font-size:12px;min-height:39px}
+.se-editor .se-layers button {flex:none;white-space:nowrap;padding-inline:8px}
+.se-editor .se-stamps {display:grid;grid-template-columns:repeat(6,minmax(0,1fr)); gap:6px}
+.se-editor .se-stamps button {background:var(--se-ink);padding:5px;aspect-ratio:1/1;min-height:0}
+.se-editor .se-stamps canvas {display:block; width:100%}
+.se-editor .se-row strong {margin-right:auto; word-break:break-word;font-size:12px}
+.se-editor .se-row button {flex-shrink:0;width:32px}
+.se-editor .se-selected {padding-bottom:9px;border-bottom:1px solid var(--se-rule); margin-bottom:12px}
+.se-editor .se-inks {gap:2px; margin-top:12px}
+.se-editor .se-inks button:not(:first-child) {border-radius:50%;width:11%; max-width:34px;min-height:0;padding:0;border:1px solid #553d2330;aspect-ratio:1/1}
+.se-editor .se-inks button:first-child {font-size:12px}
+.se-editor .se-inks button[aria-pressed=true] {outline:1px solid var(--se-ink);outline-offset:1px}
+.se-editor .se-reset {margin:7px auto 0; color:var(--se-red);font-size:12px}
+@container(min-width:620px){
+ .se-editor .se-grid {grid-template-columns:minmax(224px,1fr) minmax(365px,1.5fr);column-gap:18px}
+ .se-editor .se-viewport {position:sticky;top:8px}
+ .se-editor .se-preview {width:min(23svh,24cqw)}
+ .se-editor.se-magnify .se-preview {width:min(29svh,27cqw)}
+ .se-editor .se-sheet {padding:16px}
+ .se-editor .se-tune {grid-template-columns:8.5em 1fr 2.3em}
+ .se-editor .se-stamps {grid-template-columns:repeat(6,1fr);gap:8px}
+ .se-editor .se-stamps button {padding:10px}
+}
+@media (hover:hover){
+ .se-editor button:hover:not(:disabled) {box-shadow:inset 0 0 0 1px #bc824e}
+}
+.se-editor .se-tune input {appearance:none;background:none;width:100%;height:35px}
+.se-editor .se-tune input::-webkit-slider-runnable-track {background:#b3b8a6;height:2px;border-radius:2px}
+.se-editor .se-tune input::-webkit-slider-thumb {appearance:none;width:16px;height:16px;border-radius:50%;background:var(--se-ink);margin-top:-7px;border:1px solid var(--se-paper);box-shadow:0 0 0 1px var(--se-ink)}
+.se-editor .se-tune input::-moz-range-track {background:#b3b8a6;height:2px;border-radius:2px}
+.se-editor .se-tune input::-moz-range-thumb {width:16px;height:16px;border-radius:50%;background:var(--se-ink);border:1px solid var(--se-paper);box-shadow:0 0 0 1px var(--se-ink)}
+.se-editor .se-papers button {font-family:system-ui,sans-serif}
+.se-editor .se-film button {font:12px/1.2 system-ui,sans-serif}
+@container(max-width:318px){
+ .se-editor .se-papers {grid-template-columns:repeat(3,minmax(0,1fr))}
+ .se-editor .se-row button {width:28px}
+ .se-editor .se-inks button:first-child {font-size:10px}
+}
+.se-editor .se-grip::after {content:'';position:absolute;top:0;left:0;transform-origin:top left;transform:rotate(45deg);height:1.5px;width:15px;background:white;box-shadow:0 1px 1px #183d2c}

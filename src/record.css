@@ -1,0 +1,53 @@
+.record{color:#fff4db;display:flex;align-items:center;gap:2em;font:500 clamp(14px,1.33vw,40px)/1.36 var(--mono);text-align:left}
+.deck{position:absolute;inset:0;z-index:4;justify-content:center;background:radial-gradient(#a6d5ff44 1px,transparent 1px) 32px 9px/103px 133px,radial-gradient(#ffe09533 1px,transparent 1px) 4px 3px/139px 71px,radial-gradient(ellipse at 34% 49%,#12232b,#080b10 65%)}
+.record .vinyl{opacity:1;width:min(44vw,74vh);flex-shrink:0}
+.vinyl canvas{width:100%;display:block}
+.recordInfo{width:36vw;min-width:0}
+.provider,.recordTrack,.groove,.needles{display:flex;align-items:center;gap:.68em}
+.provider{font-size:.82em;color:#fff;letter-spacing:.07em}
+.provider i,.groove b{color:#ff7980}
+.recordTrack{margin:1.5em 0;gap:1em}
+.recordTrack img{width:25%;border-radius:4px}
+.recordTrack div{min-width:0}
+.recordTrack strong,.recordTrack span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:anywhere}
+.recordTrack strong{font-size:1.8em;line-height:1.12;color:#ffe095}
+.recordTrack span{margin-top:.45em;color:#a3deb1;-webkit-line-clamp:2}
+.groove{color:#a9bdcc;justify-content:space-between;font-size:.9em}
+.groove span{text-align:center;color:#8bd98d;white-space:nowrap;overflow:hidden;letter-spacing:-.04em}
+.needles{justify-content:center;margin:1.2em 0;gap:1.6em}
+.needles button{display:grid;place-items:center;border:1px solid #547369;border-radius:50%;width:3em;height:3em}
+.needles button:nth-child(2),.linkRecord{background:#ffe095;color:#080b10;border:0}
+.needles svg{width:1.2em;height:1.2em}
+.record button:enabled:hover{color:#ff7980}
+.unplug{display:block;margin:auto;font-size:.74em;color:#abc1cc;padding:.6em}
+.record p,.record code{font-size:.86em;color:#c7dbe8;overflow-wrap:anywhere}
+.record form a,.record code{color:#8bd98d}
+.record input,.linkRecord{display:block;border-radius:4px;padding:.7em 1em;margin-top:1em}
+.record input{width:100%;background:#060a10;color:white;border:1px solid #537080;font-size:.85em}
+.little{position:absolute;bottom:4%;left:3.5%;z-index:7;width:27vw;font-size:1vw;gap:.6em;background:#080b10e6}
+.little .vinyl{width:8vw}
+.little .recordInfo{width:18vw}
+.little .recordTrack{margin:.45em 0}
+.little .recordTrack strong{font-size:1.15em}
+.little .recordTrack span{font-size:.92em;margin:0}
+.little .recordTrack :is(strong,span){-webkit-line-clamp:1}
+.little .groove{font-size:.68em}
+.little .needles{margin:.4em 0 0;gap:1em}
+.little .needles button{width:2em;height:2em}
+.little .provider{font-size:.7em}
+.little .provider svg{width:max(21px,1.4vw);height:auto}
+
+.hand .recordInfo{width:100%}
+.hand .groove{font-size:min(3.1vw,15px)}
+.hand .needles button{width:52px;height:52px}
+.hand .recordTrack strong{font-size:1.42em}
+@media(max-aspect-ratio:1/1){
+ .deck{flex-direction:column;gap:1vh;padding-bottom:10vh}
+ .deck .vinyl{width:min(54vw,33vh)}
+ .deck .recordInfo{width:80vw;font-size:min(3.6vw,2vh)}
+ .little{width:42vw;font-size:2vw;left:2%}
+ .little .recordInfo{width:31vw}
+}
+
+.deck .groove span{letter-spacing:.29em}
+@media(max-width:1000px){.deck .groove span{letter-spacing:0}}

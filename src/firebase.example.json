@@ -1,0 +1,7 @@
+{
+  "apiKey": "YOUR_FIREBASE_WEB_API_KEY",
+  "appId": "YOUR_FIREBASE_WEB_APP_ID",
+  "projectId": "YOUR_PROJECT_ID",
+  "authDomain": "YOUR_PROJECT_ID.firebaseapp.com",
+  "databaseURL": "https://YOUR_DATABASE_NAME.REGION.firebasedatabase.app"
+}

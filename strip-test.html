@@ -1,0 +1,27 @@
+<!doctype html>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><meta charset="utf-8">
+<style>body{background:#f5ebdd;padding:10px;margin:0}#proofs{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:16px;margin:0 auto;max-width:1240px}#proofs canvas{box-shadow:0 3px 12px #5630272b;max-width:100%}</style>
+<div id="editor"></div><div id="proofs"></div>
+<script type="module">
+import React,{useState} from 'react'
+import {createRoot} from 'react-dom/client'
+import {Editor,renderStrip,defaultDesign,papers,looks} from './src/strip/index.tsx'
+import '@fontsource/caveat/600.css'
+import '@fontsource/cormorant-garamond/600.css'
+import '@fontsource/ibm-plex-mono/400.css'
+const photos=Array.from({length:4},(_,i)=>{
+ const c=document.createElement('canvas');c.width=1040;c.height=640;const ctx=c.getContext('2d')
+ const g=ctx.createLinearGradient(0,0,1040,640);g.addColorStop(0,['#141428','#5c3132','#244630','#613f16'][i]);g.addColorStop(1,['#feb149','#db7f5c','#fed485','#fa7d7d'][i]);ctx.fillStyle=g;ctx.fillRect(0,0,1040,640)
+ for(let n=0;n<140;n++){ctx.beginPath();ctx.arc(Math.random()*1040,Math.random()*640,Math.random()*65,0,Math.PI*2);ctx.fillStyle='#fff1c020';ctx.fill()}
+ return c.toDataURL('image/jpeg')
+})
+function Test(){
+ const [design,setDesign]=useState(defaultDesign())
+ window.design=design
+ return React.createElement(Editor,{design,photos,onChange:setDesign,onSound:()=>{}})
+}
+const root=createRoot(document.getElementById('editor'))
+root.render(React.createElement(Test))
+window.photos=photos;window.renderStrip=renderStrip;window.looks=looks;window.papers=papers;window.defaultDesign=defaultDesign
+for(const paper of papers){const strip=await renderStrip({...defaultDesign(),paper},location.search?[]:photos,600);document.getElementById('proofs').append(strip)}
+</script>

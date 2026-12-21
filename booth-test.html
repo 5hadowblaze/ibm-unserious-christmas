@@ -1,0 +1,36 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body {margin:0;background:#080b10}</style>
+<div id="root"></div>
+<script type="module">
+import React,{useState} from 'react'
+import {createRoot} from 'react-dom/client'
+import {Booth,RemoteCapture,initialStatus} from './src/booth'
+import {defaultDesign} from './src/strip'
+import '@fontsource/caveat/500.css'
+import '@fontsource/ibm-plex-mono/400.css'
+import '@fontsource/cormorant-garamond/600.css'
+import qrcode from 'qrcode'
+const qr=await qrcode.toDataURL('https://example.com/booth',{width:512})
+const e=React.createElement
+window.sounds=[]
+function Test(){
+ const [sessionId,setSessionId]=useState('test-1')
+ const [active,toggle]=useState(true)
+ const [photos,onPhotos]=useState(['','','',''])
+ const [status,onStatus]=useState(initialStatus)
+ const [command,dispatch]=useState(null)
+ const [design]=useState(defaultDesign())
+ const [showRemote,setRemote]=useState(location.search.includes('remote'))
+ function send(o){dispatch({...o,uid:o.uid||crypto.randomUUID()})}
+ Object.assign(window,{send,statusValue:status,toggle,photos,setRemote,setSessionId,onPhotos})
+ const pairing=e('aside',{style:{position:'absolute',bottom:'4vh',right:'3vw',fontSize:'2.5vh',textAlign:'center'}},
+   e('img',{width:140,src:qr,style:{display:'block',width:'16vh',margin:'auto'}}),'Control the booth')
+ return e(React.Fragment,null,
+    e(Booth,{active,photos,design,command,onPhotos:(p)=>{onPhotos(p);if(!p.some(Boolean))setSessionId(crypto.randomUUID())},sessionId,onStatus,onSave(){window.saved=true},onEdit(){window.edited=true},onSound(kind){window.sounds.push(kind)},pairing}),
+    showRemote&&e('aside',{style:{position:'fixed',top:0,left:0,width:'100%',boxSizing:'border-box',height:'100%',overflowY:'auto',background:'#f5efdd',padding:'20px'}},
+    e(RemoteCapture,{status,photos,send})))
+}
+createRoot(document.getElementById('root')).render(e(React.StrictMode,null,e(Test)))
+</script>

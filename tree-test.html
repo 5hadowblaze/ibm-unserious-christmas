@@ -1,0 +1,31 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tree motion test</title>
+<style>*{margin:0;box-sizing:border-box}body{background:black}</style></head><body><div id="app"></div>
+<script type="module">
+import React from 'react'
+import {createRoot} from 'react-dom/client'
+import {flushSync} from 'react-dom'
+import '@fontsource/ibm-plex-mono/latin-400.css'
+import '@fontsource/ibm-plex-mono/latin-500.css'
+import '@fontsource/caveat/latin-400.css'
+import '@fontsource/cormorant-garamond/latin-400.css'
+import Tree from './src/tree/index.tsx'
+const qa=new URLSearchParams(location.search)
+const root=createRoot(document.getElementById('app'))
+function face(i){
+  const c=document.createElement('canvas')
+  c.width=150;c.height=150
+  const ctx=c.getContext('2d')
+  ctx.fillStyle='hsl('+(i*139)+'deg 50% 40%)';ctx.fillRect(0,0,150,150)
+  ctx.fillStyle='#fff';ctx.font='bold 67px monospace';ctx.textAlign='center'
+  ctx.fillText(''+(i+1),75,100)
+  return c.toDataURL()
+}
+let morph=0,n=+qa.get('n')
+const str=['So grateful for all of you this year.','Merry Christmas, you beautiful people!','Tonight, we dance under the stars.','The happiest of holidays, and lots of mistletoe all around for everyone 😊.']
+let guests=Array.from({length:100},(_,i)=>({id:''+i,photo:face(i),message:str[i%4],name:['Sarah','Alex','Ray'][i%3]}))
+function render(){flushSync(()=>root.render(React.createElement(Tree,{active:true,guests:guests.slice(0,n),morph})))}
+window.rename=(i,name)=>{guests[i]={...guests[i],name};render()}
+window.set=(m,num)=>{morph=m;n=num??n;render()}
+render()
+window.ready=true
+</script></body></html>

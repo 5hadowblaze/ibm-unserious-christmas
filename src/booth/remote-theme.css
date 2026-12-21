@@ -1,0 +1,169 @@
+/* Match the tree's night sky and lettering without tinting the camera or prints. */
+main.remote,.sky .editModal,main.station.sharedPrint{
+  --night:#080b10;
+  --panel:#111820;
+  --ink:#dcebf7;
+  --paper:var(--night);
+  --muted:#a3b4bd;
+  --gold:#ffe095;
+  --red:#ff7980;
+  --pine:#8bd98d;
+  --line:#34414d;
+  --snow:radial-gradient(#dcebf73d .6px, transparent 1px) 21px 5px/113px 127px,
+         radial-gradient(#dcebf729 .8px, transparent 1.2px) 9px 24px/79px 89px;
+  background:var(--snow),radial-gradient(ellipse at 50% 12%,#101920, var(--night) 65%);
+  color:var(--ink);
+  color-scheme:dark;
+}
+.remote .desk{
+  background:transparent;
+  box-shadow:none;
+}
+.remote .desk header b{
+  font:500 clamp(14px,4.35vw,23px)/1.32 var(--mono);
+  letter-spacing:-.04em;
+  text-transform:uppercase;
+  text-shadow:0 0 10px #dcebf720;
+}
+.remote .desk header b span{color:var(--gold)}
+.remote .desk header b i{color:#ff626e;font:inherit}
+.remote .desk header small.on{color:var(--pine)}
+.remote .desk header small::before{box-shadow:0 0 8px currentColor}
+.remote .desk>nav button,.remote .lensChoice button{color:var(--muted)}
+.remote .desk>nav button[aria-pressed=true],.remote .lensChoice button[aria-pressed=true]{
+  color:var(--gold);
+  border-color:currentColor;
+}
+.remote .desk .selector{
+  background:var(--panel);
+  color:var(--muted);
+  border-color:var(--line);
+}
+.remote .desk .selector [aria-pressed=true]{
+  background:#203d30;
+  color:var(--pine);
+  font-weight:500;
+}
+.remote .pocketTree{
+  margin:34px auto 10px;
+  font:500 14px/.9 var(--mono);
+  text-align:center;
+  color:#52bd70;
+  user-select:none;
+}
+.pocketTree .bulb{color:var(--gold);text-shadow:0 0 7px #f9cf64}
+.pocketTree .berry{color:#ff5664;text-shadow:0 0 6px #d72238}
+.pocketTree .bark{color:#d18344}
+@media (prefers-reduced-motion:no-preference){
+  .pocketTree>div:nth-child(odd) .bulb{animation:pocket-glimmer 2.8s ease-in-out infinite alternate}
+  .pocketTree>div:nth-child(even) .bulb{animation:pocket-glimmer 3.4s ease-in-out infinite alternate-reverse}
+}
+@keyframes pocket-glimmer{to{color:#fff6cb;text-shadow:0 0 8px #ffe095,0 0 16px #e3b453}}
+
+/* Camera controls */
+.remote .pb-remote{
+  --pb-biscuit:var(--ink);
+  --pb-forest:var(--ink);
+  --pb-red:var(--red);
+  --pb-cursive:var(--mono);
+  --pb-serif:var(--mono);
+  color-scheme:dark;
+}
+.remote .desk .cameraSource button,.remote .pb-remote :is(.pb-control,.pb-close,.pb-thumb),
+.remote .desk .outline{
+  color:var(--ink);
+  background:var(--panel);
+  border-color:var(--line);
+  box-shadow:none;
+}
+.remote .desk .cameraSource button[aria-pressed=true],.remote .pb-remote .pb-control[aria-pressed=true]{
+  color:var(--pine);
+  border-color:#53945f;
+  background:#152b21;
+}
+.remote .pb-remote .pb-control option,.remote .config option{color:var(--ink);background:var(--panel)}
+.remote .pb-remote .pb-thumb:disabled:not(:has(img)){
+  opacity:1;
+  border-style:dashed;
+  color:var(--muted);
+  background:transparent;
+}
+.remote .pb-remote .pb-thumb.pb-current:disabled{
+  opacity:1;
+  border-color:var(--gold);
+  color:var(--gold);
+  box-shadow:0 0 9px #f9cf6433;
+}
+.remote .phoneFrame .pb-view{background:var(--panel);box-shadow:0 0 0 1px var(--line)}
+.remote .phoneFrame .phoneShot{background:#080b10dc;color:var(--gold)}
+.remote .phoneFrame .pb-number{color:var(--gold);text-shadow:0 2px 6px #080b10,0 0 18px #080b10}
+.remote .pb-remote-phase b,.remote .pb-remote-print{color:var(--gold)}
+.remote .desk .solid,.remote .pb-remote .pb-button{
+  background:var(--gold);
+  border-color:transparent;
+  color:var(--night);
+  font-weight:500;
+  box-shadow:0 0 18px #ffda7c13;
+}
+.remote .desk .solid:enabled:hover,.remote .pb-remote .pb-button:enabled:hover{
+  background:#ffecaf;
+  box-shadow:0 0 16px #ffda7c33;
+}
+.remote .pb-remote .pb-stop,.remote .pb-remote .pb-stop:enabled:hover{background:var(--red)}
+.remote .pb-remote .pb-button:disabled{color:var(--ink);background:var(--line)}
+
+/* Album, settings and shared controls */
+.remote .desk :is(h2,h3){font:500 22px/1.32 var(--mono);color:var(--gold);letter-spacing:-.04em}
+.remote .desk h3{font-size:17px;color:var(--pine);text-align:left}
+.remote .desk h3::before{content:"# " / "";color:#52bd70}
+.remote .desk .config input:not([type=checkbox]),.remote .desk .config select{border-color:var(--line)}
+.remote .desk .toggle input{accent-color:var(--pine)}
+.remote .pb-remote-label,.remote .desk>section>p,.remote .desk .line small{color:var(--muted)}
+.remote .desk .config [role=status]{color:var(--gold)}
+.remote .desk .outline.danger{border-color:#843744;background:#210f16}
+.remote .desk .proof,.remote .desk .originals img{box-shadow:0 0 0 1px var(--line),0 8px 16px #0007}
+:is(.remote,.sky .editModal) .bare{color:var(--gold)}
+:is(.remote,.sky .editModal) :is(button,select,input):focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* Keep the editor identical on the phone and the big screen. */
+:is(.remote,.sky .editModal) .se-editor{
+  --se-ink:var(--ink);
+  --se-paper:var(--panel);
+  --se-red:var(--red);
+  --se-rule:var(--line);
+  color-scheme:dark;
+}
+:is(.remote,.editModal) .se-editor .se-preview{box-shadow:0 0 0 1px var(--line),0 8px 25px #0009}
+:is(.remote,.editModal) .se-editor .se-sheet{border-radius:6px;box-shadow:none}
+:is(.remote,.editModal) .se-editor .se-tabs button{border-radius:4px}
+:is(.remote,.editModal) .se-editor :is(.se-tabs,.se-cluster,.se-layers) [aria-pressed=true]{
+  color:var(--night);
+  background:var(--gold);
+}
+:is(.remote,.editModal) .se-editor :is(.se-film,.se-layers){scrollbar-color:var(--line) transparent}
+:is(.remote,.editModal) .se-editor :is(.se-film,.se-papers) button{font-family:var(--mono)}
+:is(.remote,.editModal) .se-editor :is(.se-film,.se-papers) button[aria-pressed=true]{
+  color:var(--gold);
+  background:#25241f;
+  border-color:var(--gold);
+}
+:is(.remote,.editModal) .se-editor .se-tune output{color:var(--pine)}
+:is(.remote,.editModal) .se-editor .se-tune input{--se-ink:var(--gold)}
+:is(.remote,.editModal) .se-editor .se-tune input::-webkit-slider-runnable-track{background:#627584}
+:is(.remote,.editModal) .se-editor .se-tune input::-moz-range-track{background:#627584}
+:is(.remote,.editModal) .se-editor .se-field input,
+:is(.remote,.editModal) .se-editor :is(.se-cluster,.se-layers) button{
+  border-color:var(--line);
+  background:var(--night);
+}
+:is(.remote,.editModal) .se-editor .se-stamps button{background:#26343d}
+:is(.remote,.editModal) .se-editor .se-inks button:not(:first-child){border-color:#dcebf755}
+:is(.remote,.editModal) .se-editor .se-active{box-shadow:0 0 0 2.5px var(--night)}
+
+.sharedPrint .card.guest{background:transparent;box-shadow:none;outline:0;padding:6px 14px}
+.sharedPrint .card.guest:before,.sharedPrint .card.guest:after{display:none}
+.sharedPrint .guest .printHeading{color:var(--gold);font:500 clamp(16px,4.4vw,22px)/1.35 var(--mono);letter-spacing:0}
+.sharedPrint .proof{width:min(74%,22svh,310px);box-shadow:0 0 0 1px var(--line),0 1em 3em #0009}
+.sharedPrint .solid{color:var(--night);background:var(--gold);border-color:var(--gold)}
+.siteLayer:has(.sharedPrint) .exitLayer{background:var(--panel,#111820)}
+.sharedPrint .solid:enabled:hover,.sharedPrint .solid:enabled:active{background:#ffecaf;color:#080b10}

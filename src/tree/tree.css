@@ -1,0 +1,52 @@
+.pine-scene {
+  position:absolute; inset:0; overflow:hidden; pointer-events:none; user-select:none;
+  contain:layout paint; font-synthesis:none; text-shadow:none; background:#080b10;
+}
+.pine-scene>canvas {width:100%;height:100%;display:block}
+.pine-scene .pine-film {
+  position:absolute; left:50%; top:50%; width:26vh;
+  transform:translate(-50%,-50%); filter:drop-shadow(0 7px 18px #06201255);
+}
+.pine-scene .pine-ide {
+  position:absolute; left:3.5%; top:5%;
+  width:36ch; box-sizing:border-box;
+  background:#111218f2; border:1px solid #383a41; border-radius:.67em;
+  font:400 min(.978vw,1.66vh)/1.58 'IBM Plex Mono',monospace;
+  font-variant-ligatures:none; box-shadow:0 .7em 3.3em #0003;
+  color:#e1e4eb; letter-spacing:0; overflow:hidden;
+}
+.pine-ide-title {
+  position:relative; height:2.3em; display:flex; align-items:center;
+  gap:.45em; padding-inline:.88em;
+  color:#ccd0d6; background:#23252c;
+}
+.pine-ide-title>i {width:.68em; height:.68em; border-radius:50%; background:#fa685c}
+.pine-ide-title>i:nth-child(2) {background:#f6bf4b}
+.pine-ide-title>i:nth-child(3) {background:#45c558}
+.pine-ide-title>span {position:absolute;left:50%;transform:translateX(-50%);font-size:.94em}
+.pine-ide-body {margin:.67em 0 .81em;overflow:hidden;height:11.06em}
+.pine-ide-body>div {transition:transform .28s cubic-bezier(.2,.75,.3,1)}
+.pine-line {white-space:pre; height:1.58em; text-align:left}
+.pine-number {display:inline-block; text-align:right; width:3ch; padding-right:1ch; box-sizing:content-box; color:#737884}
+.pine-cursor {display:inline-block;background:#e6bf75;width:.085em;height:1.07em;vertical-align:middle;animation:pineBlink 1.08s steps(1) infinite}
+@keyframes pineBlink {0%,74%{opacity:1}75%,100%{opacity:.12}}
+.pine-wish {position:absolute; width:22%; text-align:center; margin:0;
+  transform:translateY(-50%); animation:pineWrite 10s both;
+  font:400 2.3vw/1.23 'Caveat',cursive; overflow-wrap:anywhere;
+  filter:drop-shadow(0 0 9px #f8de9833)}
+.pine-wish svg {display:block; width:100%; height:auto; overflow:visible}
+.pine-wish svg path {stroke:currentColor; stroke-width:.7; fill:currentColor;
+  stroke-dasharray:1; animation:pineDraw .35s linear both}
+.pine-wish text,.pine-wish span {display:block; animation:pineSign .85s ease both}
+.pine-wish span {font-size:.74em; max-width:100%; padding-top:.18em}
+@keyframes pineWrite {0%{opacity:0} 5%,75%{opacity:1} 98%,100%{opacity:0}}
+@keyframes pineDraw {0%{fill-opacity:0;stroke-dashoffset:1}40%{fill-opacity:.02}100%{fill-opacity:1;stroke-dashoffset:0}}
+@keyframes pineSign {from{opacity:0; transform:translateY(.22em)} to{opacity:.78;transform:translateY(0)}}
+@media (max-aspect-ratio: 7/5) {
+ .pine-wish {width:16.5%}
+ .pine-scene .pine-ide {font-size:1.07vw}
+}
+@media (max-aspect-ratio: 1/1) {
+ .pine-scene .pine-ide {font-size:min(1.9vw,1.4vh); left:5%;top:3%}
+ .pine-wish {width:40%;font-size:4vw;top:11%!important; right:5%!important;left:auto!important}
+}
