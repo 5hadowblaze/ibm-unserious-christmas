@@ -11,7 +11,8 @@ const p=await browser.newPage({viewport:{width:1920,height:1080}})
 const btn=name=>p.getByRole('button',{name,exact:true}).first()
 const errors=[]
 p.on('pageerror',e=>errors.push(e.message))
-p.on('requestfailed',r=>{if(r.url().includes('traini.ac')||r.url().includes('tfl.gov'))console.log(r.url(),r.failure().errorText)})
+p.on('requestfailed',r=>{const {hostname}=new URL(r.url())
+ if(['traini.ac','tfl.gov.uk'].some(domain=>hostname===domain||hostname.endsWith('.'+domain)))console.log(hostname,r.failure().errorText)})
 p.setDefaultTimeout(16000)
 async function shot(n){await p.locator('.ascii-flight').waitFor({state:'detached'});await p.waitForTimeout(300);await p.screenshot({path:out+'/'+n+'.png'})}
 try{
